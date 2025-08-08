@@ -1,0 +1,59 @@
+# TTFT Parameter Disaggregation Configuration
+
+# Model Configuration
+model:
+  name: "gpt2-medium"  # or "gpt2-large", "gpt2-xl"
+  device: "auto"  # "auto", "cuda", "cpu"
+  precision: "fp16"  # "fp32", "fp16", "bf16"
+
+# Disaggregation Configuration
+disaggregation:
+  enabled: true
+  strategies:
+    - "layer_wise"
+    - "parameter_wise"
+    - "attention"
+    - "hybrid"
+  devices:
+    - "cuda:0"
+    - "cuda:1"
+    - "cuda:2"
+    - "cuda:3"
+
+# TTFT Measurement Configuration
+ttft:
+  num_runs: 10
+  warmup_runs: 3
+  batch_sizes: [1, 2, 4, 8]
+  input_lengths: [64, 128, 256, 512]
+  max_new_tokens: 1
+  do_sample: false
+  temperature: 1.0
+
+# Input Configuration
+input:
+  prompt_type: "random"  # "random", "fixed", "benchmark"
+  fixed_prompt: "The quick brown fox jumps over the lazy dog"
+  vocab_size: 50257
+
+# Output Configuration
+output:
+  save_results: true
+  results_dir: "experiments/results"
+  export_format: "json"  # "json", "csv", "pickle"
+  create_plots: true
+  plot_types: ["bar", "line", "heatmap"]
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  log_file: "experiments/logs/ttft_experiment.log"
+  console_output: true
+
+# Experiment Configuration
+experiment:
+  name: "ttft_pd_study"
+  description: "TTFT analysis under parameter disaggregation"
+  tags: ["ttft", "parameter_disaggregation", "performance"]
+  save_model_states: false
+  checkpoint_interval: 100 
